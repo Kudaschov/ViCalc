@@ -181,7 +181,7 @@ class MainWindow(QMainWindow):
         self.numpad_button_list = [] # for arrange position and size
 
         self.ui.pushButtonSpace.row = 4
-        self.ui.pushButtonSpace.column = 1.5
+        self.ui.pushButtonSpace.column = 2
         self.ui.pushButtonSpace.bg_color = self.arithmetic_operation_color
 
         if AppGlobals.right_side_keyboard_visible:
@@ -851,6 +851,8 @@ class MainWindow(QMainWindow):
                 self.ui.pushButtonE.base_operation = CalcOperations.number_E
                 self.ui.pushButtonE.setText("E")
                 self.ui.pushButtonE.bg_color = self.number_key_color
+                self.ui.pushButtonE.ctrl_shift_operation = CalcOperations.word_size_word
+                self.ui.pushButtonE.ctrl_shift_text = "Word"
 
             if self.ui.pushButtonT.base_operation is not CalcOperations.NOT:
                 self.ui.pushButtonT.base_operation = CalcOperations.NOT
@@ -860,6 +862,8 @@ class MainWindow(QMainWindow):
                 self.ui.pushButtonT.ctrl_operation = CalcOperations.convert_from_octal
                 self.ui.pushButtonT.ctrl_text = ""
                 self.ui.pushButtonT.shift_text_alignment = Qt.AlignHCenter
+                self.ui.pushButtonT.ctrl_shift_text = "QWord"
+                self.ui.pushButtonT.ctrl_shift_operation = CalcOperations.word_size_qword
 
             if self.ui.pushButtonG.base_operation is not CalcOperations.NEG:
                 self.ui.pushButtonG.base_operation = CalcOperations.NEG
@@ -885,6 +889,8 @@ class MainWindow(QMainWindow):
                 self.ui.pushButtonW.shift_text = "NAND"
                 self.ui.pushButtonW.shift_text_alignment = Qt.AlignLeft
                 self.ui.pushButtonW.ctrl_text_alignment = Qt.AlignRight
+                self.ui.pushButtonW.ctrl_shift_operation = CalcOperations.word_size_byte
+                self.ui.pushButtonW.ctrl_shift_text = "Byte"
 
             if self.ui.pushButtonR.base_operation is not CalcOperations.OR:
                 self.ui.pushButtonR.base_operation = CalcOperations.OR
@@ -906,6 +912,10 @@ class MainWindow(QMainWindow):
                 self.ui.pushButtonS.shift_text = "XNOR"
                 self.ui.pushButtonS.ctrl_operation = CalcOperations.XNOR
                 self.ui.pushButtonS.ctrl_text = ""
+
+            if self.ui.pushButtonV.ctrl_shift_operation is not CalcOperations.number_base_octal:
+                self.ui.pushButtonV.ctrl_shift_operation = CalcOperations.number_base_octal
+                self.ui.pushButtonV.ctrl_shift_text = "Oct"
 
         elif AppGlobals.calc_mode == CalcMode.complex_numbers:
             if self.ui.pushButton5.shift_operation != CalcOperations.input_complex_number_in_rectangular_form:
@@ -943,8 +953,9 @@ class MainWindow(QMainWindow):
                 self.ui.pushButtonE.ctrl_shift_text = "Polar"
                 self.ui.pushButtonE.ctrl_shift_operation = CalcOperations.polar_form_complex_number
 
-                self.ui.pushButton4.ctrl_shift_text = "Conj"
-                self.ui.pushButton4.ctrl_shift_operation = CalcOperations.conjugate
+                self.ui.pushButtonW.ctrl_shift_text = "Conj"
+                self.ui.pushButtonW.ctrl_shift_operation = CalcOperations.conjugate
+
                 self.ui.pushButton0numpad.ctrl_shift_text = "Conj"
                 self.ui.pushButton0numpad.ctrl_shift_operation = CalcOperations.conjugate
         else:
@@ -1608,13 +1619,13 @@ class MainWindow(QMainWindow):
         self.ui.pushButton4.row = 0
         self.ui.pushButton4.column = 3
         self.ui.pushButton4.bg_color = self.number_key_color
-        self.ui.pushButton4.shift_text = "Abs"
+        self.ui.pushButton4.shift_text = "+/-"
         self.ui.pushButton4.ctrl_text = "Rnd"
-        self.ui.pushButton4.ctrl_shift_text = "0o"
+        self.ui.pushButton4.ctrl_shift_text = "Abs"
         self.ui.pushButton4.base_operation = CalcOperations.number_4
-        self.ui.pushButton4.shift_operation = CalcOperations.abs
+        self.ui.pushButton4.shift_operation = CalcOperations.sign_change
         self.ui.pushButton4.ctrl_operation = CalcOperations.round
-        self.ui.pushButton4.ctrl_shift_operation = CalcOperations.convert_from_octal
+        self.ui.pushButton4.ctrl_shift_operation = CalcOperations.abs
         UiGlobals.pushButton4 = self.ui.pushButton4
         self.leftside_button_list.append(self.ui.pushButton4)
 
@@ -1623,24 +1634,25 @@ class MainWindow(QMainWindow):
         self.ui.pushButton5.bg_color = self.number_key_color
         self.ui.pushButton5.shift_text = "%"
         self.ui.pushButton5.ctrl_text = "nCr"
-        self.ui.pushButton5.ctrl_shift_text = "TAX-"
+        self.ui.pushButton5.ctrl_shift_text = "Int"
         self.ui.pushButton5.base_operation = CalcOperations.number_5
         self.ui.pushButton5.shift_operation = CalcOperations.percent
         self.ui.pushButton5.ctrl_operation = CalcOperations.combination
-        self.ui.pushButton5.ctrl_shift_operation = CalcOperations.tax_minus
+        self.ui.pushButton5.ctrl_shift_operation = CalcOperations.int_part
         UiGlobals.pushButton5 = self.ui.pushButton5
         self.leftside_button_list.append(self.ui.pushButton5)
 
         self.ui.pushButton6.row = 0
         self.ui.pushButton6.column = 5
         self.ui.pushButton6.bg_color = self.number_key_color
-        self.ui.pushButton6.shift_text = "+/-"
-        self.ui.pushButton6.ctrl_text = "Int"
-        self.ui.pushButton6.ctrl_shift_text = "TAX+"
+        self.ui.pushButton6.shift_text = "↔"
+        self.ui.pushButton6.ctrl_text = "X↔M"
+        self.ui.pushButton6.ctrl_text_alignment = Qt.AlignRight
+        self.ui.pushButton6.ctrl_shift_text = "Fpart"
         self.ui.pushButton6.base_operation = CalcOperations.number_6
-        self.ui.pushButton6.shift_operation = CalcOperations.sign_change
-        self.ui.pushButton6.ctrl_operation = CalcOperations.int_part
-        self.ui.pushButton6.ctrl_shift_operation = CalcOperations.tax_plus
+        self.ui.pushButton6.shift_operation = CalcOperations.swap
+        self.ui.pushButton6.ctrl_operation = CalcOperations.memory_swap
+        self.ui.pushButton6.ctrl_shift_operation = CalcOperations.frac_part
         UiGlobals.pushButton6 = self.ui.pushButton6
         self.leftside_button_list.append(self.ui.pushButton6)
 
@@ -1667,11 +1679,11 @@ class MainWindow(QMainWindow):
         self.ui.pushButtonW.shift_text_alignment = Qt.AlignHCenter
         self.ui.pushButtonW.ctrl_text = "nPr"
         self.ui.pushButtonW.ctrl_text_alignment = Qt.AlignHCenter
-        self.ui.pushButtonW.ctrl_shift_text = "Word"
+        self.ui.pushButtonW.ctrl_shift_text = "TAX-"
         self.ui.pushButtonW.base_operation = CalcOperations.pow
         self.ui.pushButtonW.shift_operation = CalcOperations.convert_to_dd
         self.ui.pushButtonW.ctrl_operation = CalcOperations.permutation
-        self.ui.pushButtonW.ctrl_shift_operation = CalcOperations.word_size_word
+        self.ui.pushButtonW.ctrl_shift_operation = CalcOperations.tax_minus
         UiGlobals.pushButtonW = self.ui.pushButtonW
         self.leftside_button_list.append(self.ui.pushButtonW)
 
@@ -1683,11 +1695,11 @@ class MainWindow(QMainWindow):
         self.ui.pushButtonE.original_keyboard_text = "E"
         self.ui.pushButtonE.shift_text = "EE"
         self.ui.pushButtonE.ctrl_text = "Mod"
-        self.ui.pushButtonE.ctrl_shift_text = "Byte"
+        self.ui.pushButtonE.ctrl_shift_text = "TAX+"
         self.ui.pushButtonE.base_operation = CalcOperations.exponent
         self.ui.pushButtonE.shift_operation = CalcOperations.exponent
         self.ui.pushButtonE.ctrl_operation = CalcOperations.mod
-        self.ui.pushButtonE.ctrl_shift_operation = CalcOperations.word_size_byte
+        self.ui.pushButtonE.ctrl_shift_operation = CalcOperations.tax_plus
         UiGlobals.pushButtonE = self.ui.pushButtonE
         self.leftside_button_list.append(self.ui.pushButtonE)
 
@@ -1725,16 +1737,17 @@ class MainWindow(QMainWindow):
 
         self.ui.pushButtonZ.row = 1
         self.ui.pushButtonZ.column = 5.5
-        self.ui.pushButtonZ.setText("M*")
+        self.ui.pushButtonZ.setText("⌫")
+        self.ui.pushButtonZ.bg_color = self.c_ac_bg_color
         self.ui.pushButtonZ.original_keyboard_text = "Z"
-        self.ui.pushButtonZ.shift_text = "M/"
+        self.ui.pushButtonZ.shift_text = "M*"
         self.ui.pushButtonZ.ctrl_text = "Undo"
         self.ui.pushButtonZ.ctrl_text_alignment = Qt.AlignRight
-        self.ui.pushButtonZ.ctrl_shift_text = "QWord"
-        self.ui.pushButtonZ.base_operation = CalcOperations.M_multiply
-        self.ui.pushButtonZ.shift_operation = CalcOperations.M_division
+        self.ui.pushButtonZ.ctrl_shift_text = "M/"
+        self.ui.pushButtonZ.base_operation = CalcOperations.backspace
+        self.ui.pushButtonZ.shift_operation = CalcOperations.M_multiply
         self.ui.pushButtonZ.ctrl_operation = CalcOperations.undo
-        self.ui.pushButtonZ.ctrl_shift_operation = CalcOperations.word_size_qword
+        self.ui.pushButtonZ.ctrl_shift_operation = CalcOperations.M_division
         UiGlobals.pushButtonZ = self.ui.pushButtonZ
         self.leftside_button_list.append(self.ui.pushButtonZ)
 
@@ -1817,20 +1830,6 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonG)
 
     def third_row_keyboard(self):
-        self.ui.pushButtonLess.row = 3
-        self.ui.pushButtonLess.column = 0.5
-        self.ui.pushButtonLess.setText("↔")
-        self.ui.pushButtonLess.original_keyboard_text = "<"
-        self.ui.pushButtonLess.shift_text = "X↔M"
-        self.ui.pushButtonLess.ctrl_text = "Fpart"
-        self.ui.pushButtonLess.ctrl_shift_text = ""
-        self.ui.pushButtonLess.base_operation = CalcOperations.swap
-        self.ui.pushButtonLess.shift_operation = CalcOperations.memory_swap
-        self.ui.pushButtonLess.ctrl_operation = CalcOperations.frac_part
-        self.ui.pushButtonLess.ctrl_shift_operation = CalcOperations.nop
-        UiGlobals.pushButtonLess = self.ui.pushButtonLess
-        self.leftside_button_list.append(self.ui.pushButtonLess)
-
         self.ui.pushButtonY.row = 3
         self.ui.pushButtonY.column = 1.5
         self.ui.pushButtonY.setText("4th")
@@ -1884,13 +1883,13 @@ class MainWindow(QMainWindow):
         self.ui.pushButtonV.bg_color = self.second_function_bg_color
         self.ui.pushButtonV.shift_text = "MR"
         self.ui.pushButtonV.ctrl_text = "Paste"
-        self.ui.pushButtonV.ctrl_shift_text = "Oct"
+        self.ui.pushButtonV.ctrl_shift_text = "0o"
         self.ui.pushButtonV.ctrl_text_alignment = Qt.AlignRight
         self.ui.pushButtonV.ctrl_font = self.font_long_names
         self.ui.pushButtonV.base_operation = CalcOperations.shift_hold
         self.ui.pushButtonV.shift_operation = CalcOperations.MR
         self.ui.pushButtonV.ctrl_operation = CalcOperations.paste_from_clipboard
-        self.ui.pushButtonV.ctrl_shift_operation = CalcOperations.number_base_octal
+        self.ui.pushButtonV.ctrl_shift_operation = CalcOperations.convert_from_octal
         UiGlobals.pushButtonV = self.ui.pushButtonV
         self.leftside_button_list.append(self.ui.pushButtonV)
 
@@ -2166,7 +2165,7 @@ class MainWindow(QMainWindow):
             34: self.ui.pushButton5, 35: self.ui.pushButton6, 42: self.ui.pushButtonBackspace,
             20: self.ui.pushButtonQ, 26: self.ui.pushButtonW, 8: self.ui.pushButtonE, 21: self.ui.pushButtonR, 23: self.ui.pushButtonT, 28: self.ui.pushButtonZ,
             4: self.ui.pushButtonA, 22: self.ui.pushButtonS, 7: self.ui.pushButtonD, 9: self.ui.pushButtonF, 10: self.ui.pushButtonG, 40: self.ui.pushButtonEnter,
-            100: self.ui.pushButtonLess, 29: self.ui.pushButtonY, 27: self.ui.pushButtonX, 6: self.ui.pushButtonC, 25: self.ui.pushButtonV, 5: self.ui.pushButtonB,
+            29: self.ui.pushButtonY, 27: self.ui.pushButtonX, 6: self.ui.pushButtonC, 25: self.ui.pushButtonV, 5: self.ui.pushButtonB,
             44: self.ui.pushButtonSpace,
 
             84: self.ui.pushButtonDivisionNumpad, 85: self.ui.pushButtonMultiplyNumpad, 86: self.ui.pushButtonMinusNumpad,

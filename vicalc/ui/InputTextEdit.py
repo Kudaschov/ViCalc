@@ -1727,8 +1727,6 @@ class InputTextEdit(QLineEdit):
                     self.button_clicked(UiGlobals.pushButtonV.ctrl_shift_operation)
                 case 48: # Key B
                     self.button_clicked(UiGlobals.pushButtonB.ctrl_shift_operation)
-                case 86: # Key \ in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonLess.ctrl_shift_operation)
                 case _:
                     return False # False is case _:
             return True
@@ -1779,8 +1777,6 @@ class InputTextEdit(QLineEdit):
                     self.button_clicked(UiGlobals.pushButtonV.shift_operation)
                 case 48: # Key B
                     self.button_clicked(UiGlobals.pushButtonB.shift_operation)
-                case 86: # Key \ in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonLess.shift_operation)
                 case _:
                     return False # False is case _:
             return True
@@ -1799,8 +1795,6 @@ class InputTextEdit(QLineEdit):
                     self.button_clicked(UiGlobals.pushButton5.ctrl_operation)
                 case 7: # Key 6
                     self.button_clicked(UiGlobals.pushButton6.ctrl_operation)
-                case 86: # Key \ in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonLess.ctrl_operation)
                 case _:
                     return False
             return True # False is case _:
@@ -1852,8 +1846,6 @@ class InputTextEdit(QLineEdit):
                     self.button_clicked(UiGlobals.pushButtonV.base_operation)
                 case 48: # Key B
                     self.button_clicked(UiGlobals.pushButtonB.base_operation)
-                case 86: # Key \ in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonLess.base_operation)
                 case _:
                     return False
             return True # False is case _:

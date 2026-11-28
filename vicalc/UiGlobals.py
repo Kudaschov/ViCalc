@@ -41,7 +41,6 @@ class UiGlobals:
     pushButtonF = None
     pushButtonG = None
 
-    pushButtonLess = None
     pushButtonY = None
     pushButtonX = None
     pushButtonC = None

@@ -831,22 +831,6 @@
            <string>=</string>
           </property>
          </widget>
-         <widget class="CalcButton" name="pushButtonLess">
-          <property name="geometry">
-           <rect>
-            <x>25</x>
-            <y>150</y>
-            <width>51</width>
-            <height>51</height>
-           </rect>
-          </property>
-          <property name="focusPolicy">
-           <enum>Qt::FocusPolicy::NoFocus</enum>
-          </property>
-          <property name="text">
-           <string>&lt;</string>
-          </property>
-         </widget>
          <widget class="CalcButton" name="pushButtonY">
           <property name="geometry">
            <rect>
