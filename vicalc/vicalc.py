@@ -1832,14 +1832,14 @@ class MainWindow(QMainWindow):
     def third_row_keyboard(self):
         self.ui.pushButtonY.row = 3
         self.ui.pushButtonY.column = 1.5
-        self.ui.pushButtonY.setText("4th")
-        self.ui.pushButtonY.bg_color = self.second_function_bg_color
+        self.ui.pushButtonY.setText("C")
+        self.ui.pushButtonY.bg_color = self.c_ac_bg_color
         self.ui.pushButtonY.original_keyboard_text = "Y"
         self.ui.pushButtonY.shift_text = "M-"
         self.ui.pushButtonY.ctrl_text_alignment = Qt.AlignRight
         self.ui.pushButtonY.ctrl_text = "Redo"
         self.ui.pushButtonY.ctrl_shift_text = "Base-N"
-        self.ui.pushButtonY.base_operation = CalcOperations.ctrl_shift_hold
+        self.ui.pushButtonY.base_operation = CalcOperations.C
         self.ui.pushButtonY.shift_operation = CalcOperations.M_minus
         self.ui.pushButtonY.ctrl_operation = CalcOperations.redo
         self.ui.pushButtonY.ctrl_shift_operation = CalcOperations.calc_mode_base_n
@@ -1848,13 +1848,13 @@ class MainWindow(QMainWindow):
 
         self.ui.pushButtonX.row = 3
         self.ui.pushButtonX.column = 2.5
-        self.ui.pushButtonX.setText("3rd")
+        self.ui.pushButtonX.setText("4th")
         self.ui.pushButtonX.original_keyboard_text = "X"
         self.ui.pushButtonX.bg_color = self.second_function_bg_color
         self.ui.pushButtonX.shift_text = "0x"
         self.ui.pushButtonX.ctrl_text = "Cut"
         self.ui.pushButtonX.ctrl_shift_text = "Hex"
-        self.ui.pushButtonX.base_operation = CalcOperations.ctrl_hold
+        self.ui.pushButtonX.base_operation = CalcOperations.ctrl_shift_hold
         self.ui.pushButtonX.shift_operation = CalcOperations.convert_from_hexadecimal
         self.ui.pushButtonX.ctrl_operation = CalcOperations.cut_to_clipboard
         self.ui.pushButtonX.ctrl_shift_operation = CalcOperations.number_base_hexadecimal
@@ -1863,13 +1863,14 @@ class MainWindow(QMainWindow):
 
         self.ui.pushButtonC.row = 3
         self.ui.pushButtonC.column = 3.5
-        self.ui.pushButtonC.setText("C")
-        self.ui.pushButtonC.bg_color = self.c_ac_bg_color
+        self.ui.pushButtonC.setText("3rd")
+        self.ui.pushButtonC.original_keyboard_text = "C"
+        self.ui.pushButtonC.bg_color = self.second_function_bg_color
         self.ui.pushButtonC.shift_text = "MS"
         self.ui.pushButtonC.ctrl_text = "Copy"
         self.ui.pushButtonC.ctrl_shift_text = "Complex"
         self.ui.pushButtonC.ctrl_text_alignment = Qt.AlignRight
-        self.ui.pushButtonC.base_operation = CalcOperations.C
+        self.ui.pushButtonC.base_operation = CalcOperations.ctrl_hold
         self.ui.pushButtonC.shift_operation = CalcOperations.MS
         self.ui.pushButtonC.ctrl_operation = CalcOperations.copy_to_clipboard
         self.ui.pushButtonC.ctrl_shift_operation = CalcOperations.calc_mode_complex_numbers
