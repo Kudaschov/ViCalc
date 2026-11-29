@@ -835,6 +835,7 @@ class MainWindow(QMainWindow):
 
             if self.ui.pushButtonC.base_operation != CalcOperations.number_C:
                 self.ui.pushButtonC.base_operation = CalcOperations.number_C
+                self.ui.pushButtonC.setText("C")
                 self.ui.pushButtonC.bg_color = self.number_key_color
 
             if self.ui.pushButtonD.text != "D":
@@ -912,6 +913,11 @@ class MainWindow(QMainWindow):
                 self.ui.pushButtonS.shift_text = "XNOR"
                 self.ui.pushButtonS.ctrl_operation = CalcOperations.XNOR
                 self.ui.pushButtonS.ctrl_text = ""
+
+            if self.ui.pushButtonY.base_operation is not CalcOperations.ctrl_hold:
+                self.ui.pushButtonY.base_operation = CalcOperations.ctrl_hold
+                self.ui.pushButtonY.setText("3rd")
+                self.ui.pushButtonY.bg_color = self.second_function_bg_color
 
             if self.ui.pushButtonV.ctrl_shift_operation is not CalcOperations.number_base_octal:
                 self.ui.pushButtonV.ctrl_shift_operation = CalcOperations.number_base_octal
@@ -1821,11 +1827,11 @@ class MainWindow(QMainWindow):
         self.ui.pushButtonG.shift_text_alignment = Qt.AlignLeft
         self.ui.pushButtonG.ctrl_font = self.font_long_names
         self.ui.pushButtonG.ctrl_text_alignment = Qt.AlignRight
-        self.ui.pushButtonG.ctrl_shift_text = "Dec"
+        self.ui.pushButtonG.ctrl_shift_text = "Complex"
         self.ui.pushButtonG.base_operation = CalcOperations.log
         self.ui.pushButtonG.shift_operation = CalcOperations.ten_power_x
         self.ui.pushButtonG.ctrl_operation = CalcOperations.polar_to_rectangular
-        self.ui.pushButtonG.ctrl_shift_operation = CalcOperations.number_base_decimal
+        self.ui.pushButtonG.ctrl_shift_operation = CalcOperations.calc_mode_complex_numbers
         UiGlobals.pushButtonG = self.ui.pushButtonG
         self.leftside_button_list.append(self.ui.pushButtonG)
 
@@ -1868,12 +1874,12 @@ class MainWindow(QMainWindow):
         self.ui.pushButtonC.bg_color = self.second_function_bg_color
         self.ui.pushButtonC.shift_text = "MS"
         self.ui.pushButtonC.ctrl_text = "Copy"
-        self.ui.pushButtonC.ctrl_shift_text = "Complex"
+        self.ui.pushButtonC.ctrl_shift_text = "Dec"
         self.ui.pushButtonC.ctrl_text_alignment = Qt.AlignRight
         self.ui.pushButtonC.base_operation = CalcOperations.ctrl_hold
         self.ui.pushButtonC.shift_operation = CalcOperations.MS
         self.ui.pushButtonC.ctrl_operation = CalcOperations.copy_to_clipboard
-        self.ui.pushButtonC.ctrl_shift_operation = CalcOperations.calc_mode_complex_numbers
+        self.ui.pushButtonC.ctrl_shift_operation = CalcOperations.number_base_decimal
         UiGlobals.pushButtonC = self.ui.pushButtonC
         self.leftside_button_list.append(self.ui.pushButtonC)
 
