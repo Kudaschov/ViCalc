@@ -1705,8 +1705,6 @@ class InputTextEdit(QLineEdit):
                     self.button_clicked(UiGlobals.pushButtonR.ctrl_shift_operation)
                 case 20: # Key T
                     self.button_clicked(UiGlobals.pushButtonT.ctrl_shift_operation)
-                case 21: # Key Y in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonZ.ctrl_shift_operation)
                 case 30: # Key A
                     self.button_clicked(UiGlobals.pushButtonA.ctrl_shift_operation)
                 case 31: # Key S
@@ -1755,8 +1753,6 @@ class InputTextEdit(QLineEdit):
                     self.button_clicked(UiGlobals.pushButtonR.shift_operation)
                 case 20: # Key T
                     self.button_clicked(UiGlobals.pushButtonT.shift_operation)
-                case 21: # Key Y in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonZ.shift_operation)
                 case 30: # Key A
                     self.button_clicked(UiGlobals.pushButtonA.shift_operation)
                 case 31: # Key S
@@ -1825,7 +1821,7 @@ class InputTextEdit(QLineEdit):
                 case 20: # Key T
                     self.button_clicked(UiGlobals.pushButtonT.base_operation)
                 case 21: # Key Y in QWERTY
-                    self.button_clicked(UiGlobals.pushButtonZ.base_operation)
+                    self.button_clicked(CalcOperations.backspace)
                 case 30: # Key A
                     self.button_clicked(UiGlobals.pushButtonA.base_operation)
                 case 31: # Key S
@@ -1947,7 +1943,7 @@ class InputTextEdit(QLineEdit):
                         # Call base class to keep normal behavior
                         super().keyPressEvent(event)
                     case Qt.Key.Key_Z:
-                        self.button_clicked(UiGlobals.pushButtonZ.ctrl_operation)
+                        self.button_clicked(CalcOperations.undo)
                     case Qt.Key.Key_Y:
                         self.button_clicked(UiGlobals.pushButtonY.ctrl_operation)
                     case Qt.Key.Key_PageUp:

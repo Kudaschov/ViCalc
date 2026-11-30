@@ -181,13 +181,13 @@ class MainWindow(QMainWindow):
         self.numpad_button_list = [] # for arrange position and size
 
         self.ui.pushButtonSpace.row = 4
-        self.ui.pushButtonSpace.column = 2
+        self.ui.pushButtonSpace.column = 0.75
         self.ui.pushButtonSpace.bg_color = self.arithmetic_operation_color
 
         if AppGlobals.right_side_keyboard_visible:
             self.ui.pushButtonSpace.norm_width = 8.93
         else:
-            self.ui.pushButtonSpace.norm_width = 3.95
+            self.ui.pushButtonSpace.norm_width = 2.95
 
         self.font_long_names = QFont("Helvetica", 9)
         
@@ -472,7 +472,7 @@ class MainWindow(QMainWindow):
             AppGlobals.complex_number_form = ComplexNumberForm(self.settings.value("complex_number_form", ComplexNumberForm.rectangular.value, type=int))
             AppGlobals.bitwise_shift = ShiftRotateOperation(self.settings.value("bitwise_shift", ShiftRotateOperation.arithmetic.value, type=int))
             AppGlobals.carry_flag = self.settings.value("carry_flag", 0, type=int)
-            AppGlobals.base_n_signed = self.settings.value("base_n_signed", True, type=bool)
+            AppGlobals.base_n_signed = self.settings.value("base_n_signed", False, type=bool)
 
             AppGlobals.days_in_year = DaysInYear(self.settings.value("days_in_year", DaysInYear.days360.value, type=int))
             AppGlobals.payment_period = PaymentPeriod(self.settings.value("payment_period", PaymentPeriod.END.value, type=int))
@@ -495,7 +495,7 @@ class MainWindow(QMainWindow):
             if not geometry.isEmpty():
                 self.restoreGeometry(geometry)
             else:
-                self.resize(617, 600)
+                self.resize(575, 600)
 
             state = self.settings.value("MainWindow/windowState", QByteArray())
             if not state.isEmpty():
@@ -731,17 +731,11 @@ class MainWindow(QMainWindow):
         if (0x0407 == MainWindow.get_keyboard_layout_windows()) or (0x0807 == MainWindow.get_keyboard_layout_windows()
                                                                     or (0x0C07 == MainWindow.get_keyboard_layout_windows())):
             # German keyboard layout
-            if "Z" != self.ui.pushButtonZ.original_keyboard_text:
-                self.ui.pushButtonZ.original_keyboard_text = "Z"
-                self.ui.pushButtonZ.update()
             if "Y" != self.ui.pushButtonY.original_keyboard_text:
                 self.ui.pushButtonY.original_keyboard_text = "Y"
                 self.ui.pushButtonY.update()
         else:
             # Other keyboard layout (assumed QWERTY)
-            if "Y" != self.ui.pushButtonZ.original_keyboard_text:
-                self.ui.pushButtonZ.original_keyboard_text = "Y"
-                self.ui.pushButtonZ.update()
             if "Z" != self.ui.pushButtonY.original_keyboard_text:
                 self.ui.pushButtonY.original_keyboard_text = "Z"
                 self.ui.pushButtonY.update()
@@ -1468,11 +1462,11 @@ class MainWindow(QMainWindow):
         UiGlobals.pushButtonAC = self.ui.pushButtonAC
         self.numpad_button_list.append(self.ui.pushButtonAC)
 
-        self.ui.pushButtonBackspace.row = 0
+        self.ui.pushButtonBackspace.row = 4
         if AppGlobals.right_side_keyboard_visible:
             self.ui.pushButtonBackspace.column = 12
         else:
-            self.ui.pushButtonBackspace.column = 6
+            self.ui.pushButtonBackspace.column = 3.75
         self.ui.pushButtonBackspace.setText("⌫")
         self.ui.pushButtonBackspace.bg_color = self.c_ac_bg_color
         self.ui.pushButtonBackspace.shift_text = "DO"
@@ -1509,11 +1503,11 @@ class MainWindow(QMainWindow):
         UiGlobals.pushButtonMinusNumpad = self.ui.pushButtonMinusNumpad
         self.numpad_button_list.append(self.ui.pushButtonMinusNumpad)
 
-        self.ui.pushButtonEnter.row = 2
+        self.ui.pushButtonEnter.row = 4
         if AppGlobals.right_side_keyboard_visible:
             self.ui.pushButtonEnter.column = 12
         else:
-            self.ui.pushButtonEnter.column = 6
+            self.ui.pushButtonEnter.column = 4.75
         self.ui.pushButtonEnter.bg_color = self.c_ac_bg_color
         self.ui.pushButtonEnter.shift_text = "conv"
         self.ui.pushButtonEnter.ctrl_text = "DTS"
@@ -1754,12 +1748,13 @@ class MainWindow(QMainWindow):
         self.ui.pushButtonZ.shift_operation = CalcOperations.M_multiply
         self.ui.pushButtonZ.ctrl_operation = CalcOperations.undo
         self.ui.pushButtonZ.ctrl_shift_operation = CalcOperations.M_division
+        self.ui.pushButtonZ.hide()
         UiGlobals.pushButtonZ = self.ui.pushButtonZ
         self.leftside_button_list.append(self.ui.pushButtonZ)
 
     def second_row_keyboard(self):
         self.ui.pushButtonA.row = 2
-        self.ui.pushButtonA.column = 1
+        self.ui.pushButtonA.column = 0.75
         self.ui.pushButtonA.setText("AC")
         self.ui.pushButtonA.original_keyboard_text = "A"
         self.ui.pushButtonA.bg_color = self.c_ac_bg_color
@@ -1774,7 +1769,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonA)
 
         self.ui.pushButtonS.row = 2
-        self.ui.pushButtonS.column = 2
+        self.ui.pushButtonS.column = 1.75
         self.ui.pushButtonS.setText("sin")
         self.ui.pushButtonS.original_keyboard_text = "S"
         self.ui.pushButtonS.shift_text = "sin⁻¹"
@@ -1788,7 +1783,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonS)
 
         self.ui.pushButtonD.row = 2
-        self.ui.pushButtonD.column = 3
+        self.ui.pushButtonD.column = 2.75
         self.ui.pushButtonD.setText("cos")
         self.ui.pushButtonD.original_keyboard_text = "D"
         self.ui.pushButtonD.shift_text = "cos⁻¹"
@@ -1804,7 +1799,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonD)
 
         self.ui.pushButtonF.row = 2
-        self.ui.pushButtonF.column = 4
+        self.ui.pushButtonF.column = 3.75
         self.ui.pushButtonF.setText("ln")
         self.ui.pushButtonF.original_keyboard_text = "F"
         self.ui.pushButtonF.bg_color = self.home_row_color
@@ -1818,7 +1813,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonF)
 
         self.ui.pushButtonG.row = 2
-        self.ui.pushButtonG.column = 5
+        self.ui.pushButtonG.column = 4.75
         self.ui.pushButtonG.setText("log")
         self.ui.pushButtonG.original_keyboard_text = "G"
         self.ui.pushButtonG.shift_text = "10^X"
@@ -1837,7 +1832,7 @@ class MainWindow(QMainWindow):
 
     def third_row_keyboard(self):
         self.ui.pushButtonY.row = 3
-        self.ui.pushButtonY.column = 1.5
+        self.ui.pushButtonY.column = 1.25
         self.ui.pushButtonY.setText("C")
         self.ui.pushButtonY.bg_color = self.c_ac_bg_color
         self.ui.pushButtonY.original_keyboard_text = "Y"
@@ -1853,7 +1848,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonY)
 
         self.ui.pushButtonX.row = 3
-        self.ui.pushButtonX.column = 2.5
+        self.ui.pushButtonX.column = 2.25
         self.ui.pushButtonX.setText("4th")
         self.ui.pushButtonX.original_keyboard_text = "X"
         self.ui.pushButtonX.bg_color = self.second_function_bg_color
@@ -1868,7 +1863,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonX)
 
         self.ui.pushButtonC.row = 3
-        self.ui.pushButtonC.column = 3.5
+        self.ui.pushButtonC.column = 3.25
         self.ui.pushButtonC.setText("3rd")
         self.ui.pushButtonC.original_keyboard_text = "C"
         self.ui.pushButtonC.bg_color = self.second_function_bg_color
@@ -1884,7 +1879,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonC)
 
         self.ui.pushButtonV.row = 3
-        self.ui.pushButtonV.column = 4.5
+        self.ui.pushButtonV.column = 4.25
         self.ui.pushButtonV.setText("2nd")
         self.ui.pushButtonV.original_keyboard_text = "V"
         self.ui.pushButtonV.bg_color = self.second_function_bg_color
@@ -1901,7 +1896,7 @@ class MainWindow(QMainWindow):
         self.leftside_button_list.append(self.ui.pushButtonV)
 
         self.ui.pushButtonB.row = 3
-        self.ui.pushButtonB.column = 5.5
+        self.ui.pushButtonB.column = 5.25
         self.ui.pushButtonB.text_highlight_font = QFont("Times New Roman", 14, QFont.Bold)
         self.ui.pushButtonB.text_font = QFont("Times New Roman", 14)
         self.ui.pushButtonB.setText("π")
@@ -2154,7 +2149,7 @@ class MainWindow(QMainWindow):
 
         self.ui.pushButtonPlusNumpad.setFixedHeight(AppGlobals.numpad_enter_height)
         self.ui.pushButtonEnterNumpad.setFixedHeight(AppGlobals.numpad_enter_height)
-        self.ui.leftSideFrame.setFixedWidth(self.ui.pushButtonBackspace.x() + self.ui.pushButtonBackspace.width() - self.ui.pushButton1.x())
+        self.ui.leftSideFrame.setFixedWidth(self.ui.pushButtonB.x() + self.ui.pushButtonB.width() - self.ui.pushButton1.x())
         self.ui.numpadFrame.setFixedWidth(self.ui.pushButtonMinusNumpad.x() + self.ui.pushButtonMinusNumpad.width())
 
         # for debug
@@ -2170,7 +2165,7 @@ class MainWindow(QMainWindow):
         self.map_preselect = {
             30: self.ui.pushButton1, 31: self.ui.pushButton2, 32: self.ui.pushButton3, 33: self.ui.pushButton4,
             34: self.ui.pushButton5, 35: self.ui.pushButton6, 42: self.ui.pushButtonBackspace,
-            20: self.ui.pushButtonQ, 26: self.ui.pushButtonW, 8: self.ui.pushButtonE, 21: self.ui.pushButtonR, 23: self.ui.pushButtonT, 28: self.ui.pushButtonZ,
+            20: self.ui.pushButtonQ, 26: self.ui.pushButtonW, 8: self.ui.pushButtonE, 21: self.ui.pushButtonR, 23: self.ui.pushButtonT,
             4: self.ui.pushButtonA, 22: self.ui.pushButtonS, 7: self.ui.pushButtonD, 9: self.ui.pushButtonF, 10: self.ui.pushButtonG, 40: self.ui.pushButtonEnter,
             29: self.ui.pushButtonY, 27: self.ui.pushButtonX, 6: self.ui.pushButtonC, 25: self.ui.pushButtonV, 5: self.ui.pushButtonB,
             44: self.ui.pushButtonSpace,

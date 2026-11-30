@@ -30,7 +30,7 @@ class AppGlobals:
     number_base = NumberBase.DEC
     bitwise_shift = ShiftRotateOperation.arithmetic
     carry_flag = 0 # carry bit for RoLC/RoRC operations
-    base_n_signed = True # DEC Values in Base-N mode will be handled w/o sign
+    base_n_signed = False # DEC Values in Base-N mode will be handled w/o sign
     complex_number_form = ComplexNumberForm.rectangular
     numeric_format = NumericFormat.normal
     numeric_precision = 5
